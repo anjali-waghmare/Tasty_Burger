@@ -1,12 +1,12 @@
 header .navbar{
-    position:absolute !important;
+    position:absolute ;
     width: 100% !important;
     background-color: transparent !important;
     z-index: 1000;
 }
 
 header .navbar.sticky{
-    position: fixed !important;
+    position: fixed ;
     left:0;
     top:0;
     background-color: var(--white) !important;
@@ -18,14 +18,18 @@ header .navbar.sticky{
     animation-name: stickyTransition;
     -webkit-animation-duration: 0.5s;
     animation-duration: 0.5s;
+    -webkit-animation-fill-mode: both;
+  animation-fill-mode: both;
+  -webkit-box-shadow: 0 2px 3px rgba(96, 96, 96, 0.1);
+  -moz-box-shadow: 0 2px 3px rgba(96, 96, 96, 0.1);
     box-shadow: 0 2px 3px rgba(96, 96, 96, 0.1);
 }
 
 @keyframes stickyTransition {
 0% {
         opacity: 0;
-        -webkit-transform: translate(1, -100%,0);
-        transform:translate3d(1, -100%, 0);
+        -webkit-transform: translate(0, -100%,0);
+        transform:translate3d(0, -100%, 0);
 }
 100% {
         opacity: 1;
@@ -41,7 +45,7 @@ header .logo img{
 }
 
 header .nav-link{
-   display:inline-flex;
+   display: inline-flex;
    justify-content: center;
    color: var(--white);
    padding: 0 1rem !important;
@@ -76,22 +80,35 @@ header .roundpoint {
     height: 16px;
     background: var(--light-red);
     border-radius: 50%;
-    color: var(--light-black);
+    color: var(--white);
     font-size: 11.2px;
     line-height: 16px;
     text-align: center;
     font-style: normal;
     position: absolute;
     top: 2px;
-    right: -8px; 
+    right: -8px;    
 }
+.cart{
+    margin-top:15px;
+    width: fit-content;
+    margin-left:auto;
+    margin-right:auto;
+  }
 
 /* media query */
 
 @media (max-width: 992px) {
     header .navbar {
+        
         background-color: var(--white);
     }
+   
+  header .navbar-nav{
+    text-align:center;
+  }
+   
+  
     header .navbar-toggler {
         border: none;
     }
