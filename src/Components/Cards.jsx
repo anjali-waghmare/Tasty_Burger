@@ -3,7 +3,7 @@ import { Col, Card } from 'react-bootstrap';
 import {Link} from "react-router-dom";
 
 
-function Cards( {image, rating, title, paragraph, price}) {
+function Cards( {image, rating, title, paragraph, price, renderRatingIcons}) {
   return (
     <Col sm={6} lg={4} xl={3} className='mb-4'>
        <Card className='overflow-hidden'>
@@ -12,9 +12,9 @@ function Cards( {image, rating, title, paragraph, price}) {
       </div>
       <Card.Body>
         <div className='d-flex align-items-center justify-content-between'>
-            <div className='item_rating'>{rating}</div>
+            <div className='item_rating'>{renderRatingIcons(rating)}</div>
             <div className='wishlist'>
-              <i class="bi bi-heart"></i>
+              <i className="bi bi-heart"></i>
             </div>
         </div>
 
@@ -25,7 +25,7 @@ function Cards( {image, rating, title, paragraph, price}) {
   <div className='menu_price'>
     <h5 className='mb-0'>${price}</h5>
   </div>
-  <div className='add_to card'>
+  <div className='add_to_card'>
     <Link to="/">
       <i className="bi bi-bag me-2">Add to Cart</i>
     </Link>

@@ -80,16 +80,36 @@ const mockData = [
   },
   // Add more mock data objects as needed
 ];
+// rating logical data
 
+const renderRatingIcons=(rating) => {
+  const stars=[];
+
+  for(let i=0;i<5;i++)
+  {
+    if(rating > 0.5)
+    {
+      stars.push(<i key={i} className='bi bi-star-fill'></i>);
+      rating--;
+    }else if(rating > 0 && rating < 1){
+      stars.push(<i key={"half"} className='bi bi-star-half'></i>);
+      rating--;
+    }else{
+      stars.push(<i key={`empty${i}`} className='bi bi-star'></i>);
+
+    }
+  }
+  return stars;
+};
 function Section3() {
   return (
-<>
+
     <section className='menu_section'>
         <Container>
             <Row>
-                <Col lg={{span:8, offset:2 }}>
+                <Col lg={{span:8, offset:2 }} className='text-center mb-5'>
                 <h2>OUR CRAZY BURGERS</h2>
-                <p>
+                <p className='para'>
                     Aliquam a augue suscipit , luctus nequw purus ipsum undo
                     dolor primis libero tempus, blandit a cursus various magna
                 </p>
@@ -103,7 +123,7 @@ function Section3() {
                 title={cardData.title}
                 paragraph={cardData.paragraph}
                 price={cardData.price}
-                //renderRatingIcons={renderRatingIcons}
+               renderRatingIcons={renderRatingIcons}
                 />
             ))}
             </Row>
@@ -118,11 +138,11 @@ function Section3() {
                 </div>
               </Col>
               <Col sm={6} lg={7}>
-                <div className='ads_box ads_img'>
+                <div className='ads_box ads_img2'>
                   <h4 className='mb-0'>GET YOUR FREE</h4>
                    <h5>CHEESE FRIES</h5>
                    <Link to="/" className="btn_red px-4 rounded-0">
-                      Learn More
+                   Learn More
                    </Link>
                 </div>
               </Col>
@@ -131,7 +151,7 @@ function Section3() {
         </Container>     
 
     </section>
-   </>
+ 
   )
 }
 
