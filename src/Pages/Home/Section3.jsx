@@ -126,8 +126,8 @@ function Section3() {
                renderRatingIcons={renderRatingIcons}
                 />
             ))}
-             <div className='text-primary'>
-              <button>  <Link to= "/shop">See more</Link> </button></div>
+             <div className='d-flex justify-content-end'>
+              <button className='p-2 rounded-2'>  <Link to= "/shop">See more</Link> </button></div>
             </Row>
             <Row className='pt-5'>
               <Col sm={6} lg={5}>
